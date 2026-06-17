@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 Ben Preston and BLT SMRT, LLC -->
+<RevitAddIns>
+  <AddIn Type="Application">
+    <Name>Sample Direct Context 3D</Name>
+    <Assembly>./Sample.DirectContext3D/Sample.DirectContext3D.dll</Assembly>
+    <AddInId>C1EB8422-9722-4B86-AB56-455BFE935906</AddInId>
+    <FullClassName>Sample.DirectContext3D.Application</FullClassName>
+    <VendorId>BLTSMRT</VendorId>
+    <VendorDescription>BLT SMRT, LLC</VendorDescription>
+  </AddIn>
+</RevitAddIns>
+

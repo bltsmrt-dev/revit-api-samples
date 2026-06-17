@@ -1,0 +1,22 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 Ben Preston and BLT SMRT, LLC -->
+<Project>
+	<PropertyGroup>
+		<UseRevitAPI Condition="'$(UseRevitAPI)' == ''">True</UseRevitAPI>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<Reference Include="RevitAPI" Condition="'$(UseRevitAPI)' == 'True'">
+			<CopyLocal>False</CopyLocal>
+			<HintPath>$(MSBuildProjectDirectory)\RevitDLLs\$(RevitVersion)\RevitAPI.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+
+		<Reference Include="RevitAPIUI" Condition="'$(UseRevitAPI)' == 'True'">
+			<CopyLocal>False</CopyLocal>
+			<HintPath>$(MSBuildProjectDirectory)\RevitDLLs\$(RevitVersion)\RevitAPIUI.dll</HintPath>
+			<Private>false</Private>
+		</Reference>
+	</ItemGroup>
+</Project>
+

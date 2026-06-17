@@ -1,0 +1,59 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 Ben Preston and BLT SMRT, LLC -->
+<Project Sdk="Microsoft.NET.Sdk">
+	<PropertyGroup>
+		<RootNamespace>Sample.DirectContext3D</RootNamespace>
+		<AssemblyName>Sample.DirectContext3D</AssemblyName>
+		<Product>Sample.DirectContext3D</Product>
+		<Authors>Ben Preston</Authors>
+		<Company>BLT SMRT, LLC</Company>
+		<OutputType>Library</OutputType>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<UseWPF>true</UseWPF>
+		<CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
+	</PropertyGroup>
+
+	<Import Project="$(ProjectDir)BuildConfigs\RevitCore.targets" />
+
+	<PropertyGroup>
+		<OutputPath>$(MSBuildProjectDirectory)\bin\$(Configuration)\$(AssemblyName)</OutputPath>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Update="Manifest\Sample.DirectContext3D.addin" />
+		<None Update="Properties\Settings.settings">
+			<Generator>SettingsSingleFileGenerator</Generator>
+			<LastGenOutput>Settings.Designer.cs</LastGenOutput>
+		</None>
+		<None Update="Resources\icon.png">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</None>
+	</ItemGroup>
+
+	<ItemGroup>
+		<PackageReference Include="System.Configuration.ConfigurationManager" Version="8.0.1" />
+	</ItemGroup>
+
+	<Target Name="MoveAddinManifest" AfterTargets="AfterBuild">
+		<Message Importance="high" Text="Moving .addin to parent directory." />
+		<ItemGroup>
+			<AddinFiles Include="$(ProjectDir)Manifest\Sample.DirectContext3D.addin" />
+		</ItemGroup>
+		<Copy SourceFiles="@(AddinFiles)" DestinationFolder="$(OutputPath)\.." OverwriteReadOnlyFiles="true" />
+	</Target>
+
+	<Target Name="RemoveRevitDLLs" AfterTargets="MoveAddinManifest" Condition="$(Configuration.Contains('Debug'))">
+		<Message Importance="high" Text="Removing Revit DLLs from target folder" />
+		<Delete Files="$(OutputPath)\RevitAPI.dll;$(OutputPath)\RevitAPIUI.dll" />
+	</Target>
+
+	<Target Name="CopyAddinsToAppData" AfterTargets="RemoveRevitDLLs" Condition="$(Configuration.Contains('Debug'))">
+		<Message Importance="high" Text="Copying addin files into Revit Addins folder" />
+		<ItemGroup>
+			<AddinProgramFiles Include="$(OutputPath)\..\**\*.*" />
+		</ItemGroup>
+		<Copy SourceFiles="@(AddinProgramFiles)" DestinationFolder="$(AppData)\Autodesk\Revit\Addins\$(RevitVersion)\%(RecursiveDir)" SkipUnchangedFiles="true" OverwriteReadOnlyFiles="true" Retries="3" RetryDelayMilliseconds="300" />
+	</Target>
+</Project>
+

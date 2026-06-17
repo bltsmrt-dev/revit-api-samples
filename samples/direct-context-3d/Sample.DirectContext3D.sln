@@ -1,0 +1,27 @@
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.0.31903.59
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Sample.DirectContext3D", "Sample.DirectContext3D\Sample.DirectContext3D.csproj", "{8FDD76B5-5DAF-4C64-AB65-1C68C7B4310C}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug 2025|Any CPU = Debug 2025|Any CPU
+		Debug 2026|Any CPU = Debug 2026|Any CPU
+		Release 2025|Any CPU = Release 2025|Any CPU
+		Release 2026|Any CPU = Release 2026|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8FDD76B5-5DAF-4C64-AB65-1C68C7B4310C}.Debug 2025|Any CPU.ActiveCfg = Debug 2025|Any CPU
+		{8FDD76B5-5DAF-4C64-AB65-1C68C7B4310C}.Debug 2025|Any CPU.Build.0 = Debug 2025|Any CPU
+		{8FDD76B5-5DAF-4C64-AB65-1C68C7B4310C}.Debug 2026|Any CPU.ActiveCfg = Debug 2026|Any CPU
+		{8FDD76B5-5DAF-4C64-AB65-1C68C7B4310C}.Debug 2026|Any CPU.Build.0 = Debug 2026|Any CPU
+		{8FDD76B5-5DAF-4C64-AB65-1C68C7B4310C}.Release 2025|Any CPU.ActiveCfg = Release 2025|Any CPU
+		{8FDD76B5-5DAF-4C64-AB65-1C68C7B4310C}.Release 2025|Any CPU.Build.0 = Release 2025|Any CPU
+		{8FDD76B5-5DAF-4C64-AB65-1C68C7B4310C}.Release 2026|Any CPU.ActiveCfg = Release 2026|Any CPU
+		{8FDD76B5-5DAF-4C64-AB65-1C68C7B4310C}.Release 2026|Any CPU.Build.0 = Release 2026|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

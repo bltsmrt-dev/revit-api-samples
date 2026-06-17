@@ -1,0 +1,19 @@
+<!-- SPDX-License-Identifier: MIT -->
+<!-- Copyright (c) 2026 Ben Preston and BLT SMRT, LLC -->
+<Project>
+	<PropertyGroup>
+		<Configurations>Debug 2025;Debug 2026;Release 2025;Release 2026</Configurations>
+		<RuntimeIdentifiers>win</RuntimeIdentifiers>
+		<PlatformTarget>AnyCPU</PlatformTarget>
+		<PlatformName>windows</PlatformName>
+		<Platform>AnyCPU</Platform>
+		<Platforms>AnyCPU</Platforms>
+		<BuildInParallel>false</BuildInParallel>
+		<AppendTargetFrameworkToOutputPath>false</AppendTargetFrameworkToOutputPath>
+		<ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>None</ResolveAssemblyWarnOrErrorOnTargetArchitectureMismatch>
+	</PropertyGroup>
+
+	<Import Project="RevitVersions.targets" />
+	<Import Project="RevitLibraries.targets" />
+</Project>
+
